@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kuiz Interaktif Bentuk Ayat STPM</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#1e3c72,#2a5298);
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    max-width:850px;
+    margin:auto;
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0px 0px 20px rgba(0,0,0,0.3);
+}
+
+h1{
+    color:#2c3e50;
+}
+
+button{
+    display:block;
+    width:100%;
+    margin:10px 0;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    background:#3498db;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#2c3e50;
+    transform:scale(1.02);
+}
+
+.progress{
+    width:100%;
+    background:#ddd;
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.progress-bar{
+    height:20px;
+    width:0%;
+    background:#27ae60;
+}
+
+#result{
+    font-size:24px;
+    margin-top:20px;
+}
+
+.correct{
+    background:green !important;
+}
+
+.wrong{
+    background:red !important;
+}
+
+.level{
+    font-weight:bold;
+    color:#8e44ad;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎓 Kuiz Interaktif Bentuk Ayat STPM 🎓</h1>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<p id="level"></p>
+
+<h2 id="question"></h2>
+
+<div id="answers"></div>
+
+<p id="score"></p>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const quizData = [
+
+{
+level:"Mudah",
+question:"Ayat tunggal mempunyai...",
+answers:["dua klausa","satu klausa","tiga subjek","kata hubung"],
+correct:1
+},
+
+{
+level:"Mudah",
+question:"Ayat majmuk mempunyai...",
+answers:["satu klausa","dua atau lebih klausa","tiada predikat","satu perkataan"],
+correct:1
+},
+
+{
+level:"Mudah",
+question:"Yang manakah ayat tunggal?",
+answers:[
+"Ali membaca buku dan Ahmad menulis.",
+"Saya makan nasi.",
+"Dia hadir kerana sakit.",
+"Jika hujan turun, kami tidak pergi."
+],
+correct:1
+},
+
+{
+level:"Mudah",
+question:"Kata hubung bagi ayat majmuk gabungan ialah...",
+answers:["yang","bahawa","dan","kerana"],
+correct:2
+},
+
+{
+level:"Mudah",
+question:"'Dia membaca buku sambil mendengar muzik.' ialah...",
+answers:[
+"Ayat tunggal",
+"Ayat majmuk gabungan",
+"Ayat songsang",
+"Ayat seruan"
+],
+correct:1
+},
+
+{
+level:"Mudah",
+question:"Ayat majmuk pancangan relatif menggunakan kata hubung...",
+answers:["dan","yang","kerana","supaya"],
+correct:1
+},
+
+{
+level:"Mudah",
+question:"'Dia tidak hadir kerana demam.' ialah...",
+answers:[
+"Ayat majmuk musabab",
+"Ayat tunggal",
+"Ayat songsang",
+"Ayat perintah"
+],
+correct:0
+},
+
+{
+level:"Mudah",
+question:"Ayat majmuk campuran mempunyai...",
+answers:[
+"satu predikat",
+"dua atau lebih predikat",
+"satu klausa",
+"tiada subjek"
+],
+correct:1
+},
+
+{
+level:"Mudah",
+question:"Ayat songsang ialah...",
+answers:[
+"ayat tanpa predikat",
+"ayat yang susunannya diterbalikkan",
+"ayat tanya",
+"ayat seruan"
+],
+correct:1
+},
+
+{
+level:"Mudah",
+question:"'Cis, beranikau melawanku!' ialah...",
+answers:[
+"Ayat penyata",
+"Ayat seruan",
+"Ayat tunggal",
+"Ayat songsang"
+],
+correct:1
+},
+
+{
+level:"Sederhana",
+question:"Yang manakah ayat majmuk pancangan komplemen?",
+answers:[
+"Saya tahu bahawa dia hadir.",
+"Ali dan Abu pergi ke sekolah.",
+"Dia menangis kerana sedih.",
+"Walaupun hujan, mereka hadir."
+],
+correct:0
+},
+
+{
+level:"Sederhana",
+question:"Kata hubung bagi ayat keterangan tujuan ialah...",
+answers:["dan","yang","untuk","kerana"],
+correct:2
+},
+
+{
+level:"Sederhana",
+question:"'Walaupun hujan lebat, mereka tetap bermain bola.' ialah...",
+answers:[
+"Ayat keterangan musabab",
+"Ayat keterangan tujuan",
+"Ayat keterangan pertentangan",
+"Ayat gabungan"
+],
+correct:2
+},
+
+{
+level:"Sederhana",
+question:"'Dia belajar bersungguh-sungguh untuk berjaya.' ialah...",
+answers:[
+"Ayat keterangan tujuan",
+"Ayat tunggal",
+"Ayat songsang",
+"Ayat relatif"
+],
+correct:0
+},
+
+{
+level:"Sederhana",
+question:"Ayat majmuk gabungan biasanya menggunakan...",
+answers:[
+"kata adjektif",
+"kata hubung gabungan",
+"kata nama khas",
+"kata seru"
+],
+correct:1
+},
+
+{
+level:"Sederhana",
+question:"'Yang memakai baju merah itu abang saya.' ialah...",
+answers:[
+"Ayat relatif",
+"Ayat songsang",
+"Ayat perintah",
+"Ayat seruan"
+],
+correct:0
+},
+
+{
+level:"Sederhana",
+question:"Ayat keterangan syarat menggunakan kata hubung...",
+answers:[
+"jika",
+"dan",
+"lalu",
+"tetapi"
+],
+correct:0
+},
+
+{
+level:"Sederhana",
+question:"'Hujan turun sehingga berlaku banjir.' ialah...",
+answers:[
+"Ayat keterangan akibat",
+"Ayat gabungan",
+"Ayat tunggal",
+"Ayat komplemen"
+],
+correct:0
+},
+
+{
+level:"Sederhana",
+question:"Ayat keterangan harapan menggunakan kata hubung...",
+answers:[
+"agar",
+"dan",
+"atau",
+"tetapi"
+],
+correct:0
+},
+
+{
+level:"Sederhana",
+question:"'Dia terjatuh semasa bermain bola.' ialah...",
+answers:[
+"Ayat keterangan waktu",
+"Ayat songsang",
+"Ayat gabungan",
+"Ayat tunggal"
+],
+correct:0
+},
+
+{
+level:"Sukar",
+question:"Yang manakah ayat majmuk campuran?",
+answers:[
+"Ali membaca buku.",
+"Ali membaca buku dan Abu tidur.",
+"Ali membaca buku tetapi Abu yang keletihan itu tidur.",
+"Ali membaca buku kerana peperiksaan."
+],
+correct:2
+},
+
+{
+level:"Sukar",
+question:"Ayat majmuk pancangan mempunyai...",
+answers:[
+"dua klausa dengan satu klausa induk",
+"satu klausa sahaja",
+"dua ayat tunggal tanpa kata hubung",
+"empat subjek"
+],
+correct:0
+},
+
+{
+level:"Sukar",
+question:"'Dia bercakap seolah-olah dia pakar.' ialah...",
+answers:[
+"Ayat keterangan perbandingan",
+"Ayat relatif",
+"Ayat gabungan",
+"Ayat songsang"
+],
+correct:0
+},
+
+{
+level:"Sukar",
+question:"Ayat berikut mengandungi jenis ayat apa? 'Dia rajin belajar dan adiknya membantu ibu di dapur.'",
+answers:[
+"Ayat tunggal",
+"Ayat gabungan",
+"Ayat komplemen",
+"Ayat relatif"
+],
+correct:1
+},
+
+{
+level:"Sukar",
+question:"'Mereka akan berjaya sekiranya berusaha bersungguh-sungguh.' ialah...",
+answers:[
+"Ayat syarat",
+"Ayat tujuan",
+"Ayat waktu",
+"Ayat akibat"
+],
+correct:0
+},
+
+{
+level:"Sukar",
+question:"Kata hubung 'bahawa' biasanya hadir dalam...",
+answers:[
+"Ayat gabungan",
+"Ayat komplemen",
+"Ayat songsang",
+"Ayat seruan"
+],
+correct:1
+},
+
+{
+level:"Sukar",
+question:"'Pengalaman itu pahit seperti menelan hempedu.' ialah...",
+answers:[
+"Ayat akibat",
+"Ayat perbandingan",
+"Ayat waktu",
+"Ayat syarat"
+],
+correct:1
+},
+
+{
+level:"Sukar",
+question:"Ayat majmuk campuran menggabungkan...",
+answers:[
+"ayat tanya dan ayat seruan",
+"ayat tunggal dan ayat songsang",
+"ayat gabungan dan ayat pancangan",
+"ayat dasar sahaja"
+],
+correct:2
+},
+
+{
+level:"Sukar",
+question:"'Dia dimarahi guru kerana tidak menyiapkan tugasan walaupun sudah diberi masa.' ialah...",
+answers:[
+"Ayat tunggal",
+"Ayat gabungan",
+"Ayat majmuk campuran",
+"Ayat relatif"
+],
+correct:2
+},
+
+{
+level:"Sukar",
+question:"Ayat berikut mempunyai berapa klausa? 'Ali membaca buku kerana peperiksaan hampir tiba.'",
+answers:["1","2","3","4"],
+correct:1
+}
+
+];
+
+quizData.sort(() => Math.random() - 0.5);
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const scoreEl = document.getElementById("score");
+const resultEl = document.getElementById("result");
+const progressBar = document.getElementById("progressBar");
+const levelEl = document.getElementById("level");
+
+function loadQuestion(){
+
+const q = quizData[currentQuestion];
+
+levelEl.innerHTML = "Tahap: <span class='level'>" + q.level + "</span>";
+
+questionEl.innerText =
+(currentQuestion + 1) + ". " + q.question;
+
+answersEl.innerHTML = "";
+
+q.answers.forEach((answer,index)=>{
+
+const btn = document.createElement("button");
+
+btn.innerText = answer;
+
+btn.onclick = ()=>checkAnswer(index);
+
+answersEl.appendChild(btn);
+
+});
+
+progressBar.style.width =
+((currentQuestion)/quizData.length)*100 + "%";
+
+scoreEl.innerHTML =
+"Skor Semasa: " + score;
+
+}
+
+function checkAnswer(index){
+
+const q = quizData[currentQuestion];
+
+if(index === q.correct){
+alert("✅ Betul!");
+score++;
+}else{
+alert("❌ Salah!");
+}
+
+currentQuestion++;
+
+if(currentQuestion < quizData.length){
+loadQuestion();
+}else{
+showResult();
+}
+
+}
+
+function showResult(){
+
+progressBar.style.width = "100%";
+
+questionEl.innerHTML = "🎉 Kuiz Tamat!";
+
+answersEl.innerHTML = "";
+
+levelEl.innerHTML = "";
+
+scoreEl.innerHTML = "";
+
+let grade = "";
+
+if(score >= 25){
+grade = "Cemerlang 🌟";
+}else if(score >= 18){
+grade = "Baik 👍";
+}else{
+grade = "Perlu Latihan Lagi 📚";
+}
+
+resultEl.innerHTML =
+"Skor Akhir: " + score + " / " + quizData.length +
+"<br><br>Status: " + grade;
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
